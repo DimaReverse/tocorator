@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# extraction output / test artifacts
+*.extracted/
+*.payload.bin
+_tocorator_manifest.json
+RUN_APP.pyw
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
