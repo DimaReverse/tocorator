@@ -1,0 +1,2 @@
+zstandard>=0.15
+pefile>=2023.2.7
