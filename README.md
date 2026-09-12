@@ -34,6 +34,14 @@ The bootstrap binary unpacks that payload at runtime into a temp directory.
   runnable `RUN_APP.pyw` launcher that mimics what the Nuitka bootstrap does
 - tells you what a **non-Nuitka** file actually is (PyInstaller, .NET, native Qt/MinGW app…)
 
+## From extracted payload to Python source
+
+TOCORATOR stops at extraction. What you do next depends on the target:
+
+- **Full source recovery:** feed the extracted files to [HEXPYRION](https://github.com/DimaReverse/hexpyrion) — the new-generation Nuitka decompiler, with markedly better performance (speed) and accuracy, maximum universality and excellent scalability (`--ndx --dev-only <binary> -o OUT`).
+- **Alternative onefile extractor:** [extremecoders-re/nuitka-extractor](https://github.com/extremecoders-re/nuitka-extractor).
+- **Worst case — Themida/WinLicense-protected builds:** follow the [nuitka-themida-unpacker](https://github.com/DimaReverse/nuitka-themida-unpacker) pipeline, where the whole process is documented step by step. ⚠️ That pipeline **requires running the sample**: make sure you are inside a protected, isolated environment (disposable VM, no network, no shared folders) before you start.
+
 ## Quick start
 
 ```bash
