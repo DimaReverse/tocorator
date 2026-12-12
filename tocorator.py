@@ -208,9 +208,6 @@ class App:
 
     # -------------------------------------------------- target loading ----
     def load_target(self, path=None):
-        if path is None:
-            clear()
-            banner()
         while True:
             if path:
                 t = path
@@ -251,7 +248,7 @@ class App:
                 box(
                     [c(WHITE, core.identify_container(self.buf))],
                     col=RED,
-                    title_str="THIS FILE IS NOT A NUITKA ONEFILE",
+                    title_str="PAYLOAD NOT FOUND OR UNREADABLE",
                 )
                 print(c(GREY, "  supported locations: RCDATA #27 resource, PE overlay,"))
                 print(c(GREY, "  EOF u64 trailer, or a KAX/KAY header embedded in a section."))
@@ -377,17 +374,6 @@ class App:
             lines.append("  manifest       : " + c(GREY, os.path.basename(mpath)))
         except Exception:
             pass
-        first = info.entries[0] if info.entries else None
-        if first is not None and first.name.lower().endswith(".dll") and not any(
-            e.name.lower().endswith(".exe") for e in info.entries
-        ):
-            try:
-                core.write_dll_launcher(outdir, first.name)
-                lines.append("")
-                lines.append(c(BOLD, c(YELLOW, "  >> DLL-mode dist: no .exe inside the payload (that's normal!).")))
-                lines.append("     Run it with: " + c(BOLD, c(CYAN, "python RUN_APP.pyw")) + c(GREY, "  (inside the folder)"))
-            except Exception:
-                pass
         if failures:
             lines.append("")
             lines.append(c(BOLD, c(RED, "  errors: %d" % len(failures))))
